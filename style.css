@@ -1,0 +1,195 @@
+@import url('https://fonts.googleapis.com/css2?family=M+PLUS+Rounded+1c:wght@400;700&display=swap');
+
+:root {
+  --bg-color: #fdf6e3;
+  --card-bg: #fff;
+  --text-color: #5d4037;
+  --accent-color: #ffab91;
+  --income-color: #81c784;
+  --expense-color: #e57373;
+  --btn-color: #ff8a65;
+  --shadow: 0 4px 6px rgba(93, 64, 55, 0.1);
+}
+
+* { box-sizing: border-box; }
+
+body {
+  background-color: var(--bg-color);
+  color: var(--text-color);
+  font-family: 'M PLUS Rounded 1c', sans-serif;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  min-height: 100vh;
+  margin: 0;
+  padding: 20px 0;
+}
+
+.container {
+  margin: 0 auto;
+  width: 90%;
+  max-width: 400px;
+}
+
+header { text-align: center; margin-bottom: 20px; }
+h2 { color: #795548; margin-bottom: 10px; }
+
+/* エンゲル係数バー */
+.engel-container {
+  margin-top: 15px;
+  font-size: 0.9rem;
+}
+.engel-bar-bg {
+  background-color: #eee;
+  height: 10px;
+  width: 100%;
+  border-radius: 5px;
+  margin-top: 5px;
+  overflow: hidden;
+}
+.engel-bar-fill {
+  background-color: var(--btn-color);
+  height: 100%;
+  width: 0%;
+  transition: width 0.5s ease;
+}
+
+.inc-exp-container {
+  background-color: var(--card-bg);
+  box-shadow: var(--shadow);
+  padding: 20px;
+  display: flex;
+  justify-content: space-between;
+  margin: 20px 0;
+  border-radius: 15px;
+}
+.inc-exp-container > div { flex: 1; text-align: center; }
+.inc-exp-container > div:first-of-type { border-right: 1px solid #efebe9; }
+
+.money { font-size: 18px; margin: 5px 0; font-weight: bold; }
+.money.plus { color: var(--income-color); }
+.money.minus { color: var(--expense-color); }
+
+/* カレンダー */
+.calendar-container {
+  background: #fff;
+  padding: 15px;
+  border-radius: 15px;
+  box-shadow: var(--shadow);
+  text-align: center;
+}
+.calendar-grid {
+  display: grid;
+  grid-template-columns: repeat(7, 1fr);
+  gap: 5px;
+  margin-top: 10px;
+}
+.day-name { font-weight: bold; font-size: 0.8rem; color: #a1887f; }
+
+.day-cell {
+  padding: 5px 0;
+  border-radius: 5px;
+  background: #fafafa;
+  font-size: 0.8rem;
+  position: relative;
+  min-height: 40px;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  flex-direction: column;
+  cursor: pointer;
+  transition: background 0.2s;
+}
+.day-cell:hover { background-color: #ffe0b2; }
+.day-cell.today { border: 2px solid var(--btn-color); }
+.day-cell.selected { background-color: var(--btn-color); color: white; }
+.day-cell.has-event { font-weight: bold; }
+
+.dot {
+  width: 6px; height: 6px; border-radius: 50%; margin-top: 2px;
+}
+.dot.inc { background-color: var(--income-color); }
+.dot.exp { background-color: var(--expense-color); }
+
+/* フォーム */
+label { display: block; margin: 10px 0 5px; font-weight: bold; font-size: 0.9rem;}
+input, select {
+  border: 1px solid #d7ccc8;
+  background-color: #fffbf7;
+  border-radius: 10px;
+  display: block;
+  font-size: 16px;
+  padding: 12px;
+  width: 100%;
+  color: var(--text-color);
+  font-family: inherit;
+}
+input:focus, select:focus { outline: none; border-color: var(--accent-color); }
+
+.btn {
+  cursor: pointer;
+  background-color: var(--btn-color);
+  box-shadow: var(--shadow);
+  color: #fff;
+  border: 0;
+  display: block;
+  font-size: 16px;
+  font-weight: bold;
+  margin: 20px 0 30px;
+  padding: 12px;
+  width: 100%;
+  border-radius: 25px;
+  transition: transform 0.1s;
+}
+.btn:active { transform: scale(0.98); }
+
+/* リスト */
+.list-header {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  margin-top: 30px;
+  border-bottom: 2px dashed #d7ccc8;
+  padding-bottom: 5px;
+  margin-bottom: 15px;
+}
+.list-header h3 { margin: 0; border: none; padding: 0; }
+
+.reset-btn {
+  background: #a1887f;
+  color: #fff;
+  border: none;
+  padding: 5px 10px;
+  border-radius: 15px;
+  font-size: 0.8rem;
+  cursor: pointer;
+}
+.reset-btn.hidden { display: none; }
+
+.list { list-style-type: none; padding: 0; margin-bottom: 40px; }
+.list li {
+  background-color: var(--card-bg);
+  box-shadow: var(--shadow);
+  color: var(--text-color);
+  display: flex;
+  justify-content: space-between;
+  position: relative;
+  padding: 15px;
+  margin: 10px 0;
+  border-radius: 10px;
+}
+.list li span.date-label {
+    font-size: 0.75rem; color: #a1887f; margin-right: 10px; display: block;
+}
+.list li span.category-label {
+    font-size: 0.75rem; background: #eee; padding: 2px 6px; border-radius: 4px; margin-right: 5px;
+}
+.list li.plus { border-left: 5px solid var(--income-color); }
+.list li.minus { border-left: 5px solid var(--expense-color); }
+
+.delete-btn {
+  cursor: pointer;
+  background-color: var(--expense-color);
+  border: 0; color: #fff; font-size: 12px; padding: 5px 8px;
+  border-radius: 5px; margin-left: 10px;
+}
